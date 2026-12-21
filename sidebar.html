@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--mint:#80e3c1;--line:#ffffff20}
+*{box-sizing:border-box}
+body{margin:0;color:#fafafa;font:13px -apple-system,system-ui;background:#191b20;display:flex;flex-direction:column;height:100vh}
+header,footer{padding:15px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0 0 5px;letter-spacing:-.4px}
+#count{float:right;color:var(--mint);font-size:14px}
+#video{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b6bac4;margin-bottom:14px}
+nav,footer,article,#pending{display:flex;align-items:center;gap:6px}
+button{appearance:none;border:0;color:inherit;background:#ffffff12;border-radius:7px;padding:8px;font:inherit;font-weight:500;cursor:pointer}
+button:hover{background:#ffffff26}
+button:focus-visible{outline:2px solid var(--mint)}
+nav button,footer button{flex:1}
+#point{background:var(--mint);color:#102b24}
+main{overflow-y:auto;flex:1;padding:0 14px}
+article{padding:12px 0;border-bottom:1px solid var(--line)}
+.jump{background:none;padding:5px;text-align:left;flex:1;min-width:0}
+time{display:block;color:var(--mint);font:600 12px ui-monospace,monospace}
+small{display:block;margin-top:6px;line-height:1.5;font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.muted{color:#adb1bb}
+#pending:not(:empty){color:#ffcb81;justify-content:space-between;margin-top:12px}
+footer{border-top:1px solid var(--line);border-bottom:0}
+p{text-align:center;padding:32px 8px;color:#adb1bb;line-height:1.6}
+</style>
+<header><h1><span id="count"></span>Marks</h1><div id="video"></div>
+<nav id="tools"></nav><div id="pending"></div></header>
+<main></main><footer></footer>
+<script>
+const el = selector => document.querySelector(selector);
+const time = t => new Date(t * 1000).toISOString().slice(11,23).replace(/^\d\d/,String(Math.floor(t/3600)).padStart(2,'0'));
+function render({path,marks,pending,zh}) {
+  const tr = (en,cn) => zh ? cn : en;
+  document.documentElement.lang = zh ? 'zh' : 'en';
+  function add(parent,tag,label,cls) {
+    const node = document.createElement(tag);
+    node.textContent = label;
+    if (cls) node.className = cls;
+    parent.append(node);
+    return node;
+  }
+  function button(parent,label,action,id,cls) {
+    const b = add(parent,'button',label,cls);
+    b.onclick = () => iina.postMessage('action',{action,path,id:id || ''});
+    return b;
+  }
+  el('#video').textContent = path.split('/').pop() || tr('Open local media','请打开本地视频');
+  el('#count').textContent = marks.length;
+  for (const key of ['nav','#pending','main','footer']) el(key).replaceChildren();
+  button(el('nav'),tr('● Mark','● 打点'),'point').id='point';
+  button(el('nav'),tr('In','开始'),'in');
+  button(el('nav'),tr('Out','结束'),'out');
+  if (pending !== null) {
+    add(el('#pending'),'time','IN  '+time(pending));
+    button(el('#pending'),tr('Cancel','取消'),'cancel');
+  }
+  if (!marks.length) add(el('main'),'p',tr('Mark a moment or set In and Out to save a range.','打点记录瞬间，或用开始和结束标记一段。'));
+  for (const m of marks.sort((a,b) => a.start-b.start)) {
+    const row = add(el('main'),'article','');
+    const jump = button(row,'','jump',m.id,'jump');
+    add(jump,'time',time(m.start));
+    if (m.end !== null) add(jump,'time','→ '+time(m.end));
+    add(jump,'small',m.note || tr('No note','无备注'),m.note ? '' : 'muted');
+    button(row,tr('Note','备注'),'note',m.id);
+    button(row,'×','remove',m.id).setAttribute('aria-label',tr('Delete','删除'));
+  }
+  add(el('footer'),'span',tr('Export','导出'),'muted');
+  for (const type of ['json','csv']) button(el('footer'),type.toUpperCase(),type);
+}
+iina.onMessage('state',render);
+iina.postMessage('ready',{});
+</script></html>

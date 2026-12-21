@@ -1,0 +1,14 @@
+{
+  "name": "IINA Marks",
+  "identifier": "io.github.vailella.marks",
+  "version": "1.0.0",
+  "ghVersion": 1,
+  "ghRepo": "VailElla/iina-marks",
+  "author": {"name": "VailElla", "url": "https://github.com/VailElla"},
+  "description": "Mark moments and ranges, add notes and export one video's JSON or CSV.",
+  "entry": "main.js",
+  "permissions": ["show-osd", "file-system"],
+  "sidebarTab": {"name": "Marks"},
+  "preferencesPage": "preferences.html",
+  "preferenceDefaults": {"markKey": "b", "inKey": "i", "outKey": "o", "panelKey": "Ctrl+m", "prevKey": "j", "nextKey": "k"}
+}
