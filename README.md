@@ -1,8 +1,12 @@
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="./README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="./README.ja.md">日本語</a> &nbsp;·&nbsp; <a href="./README.ko.md">한국어</a>
+</p>
+
 # IINA Marks
 
 Mark a moment with **B**, or press **I** and **O** to save a range while watching a local video in [IINA](https://iina.io/). Add notes later and hand off just that video's JSON or CSV to an editor or a script.
 
-[Download the plugin](https://github.com/VailElla/iina-marks/releases/latest/download/iina-marks.iinaplgz) · [中文说明](#中文说明)
+[Download the plugin](https://github.com/VailElla/iina-marks/releases/latest/download/iina-marks.iinaplgz)
 
 ## Install
 
@@ -41,15 +45,6 @@ Click **JSON** or **CSV** at the bottom of the sidebar. For `Interview.mp4`, the
 Marks and unfinished ranges are saved automatically in the plugin's local data directory, keyed by absolute file path. Moving or renaming a video breaks the association. Export first. Replacing a video at the same path reuses its marks. Exports omit the parent path. They are handoff files and cannot be imported in this version.
 
 The plugin uses IINA's on-screen display and file access for local storage and exports. It makes no network requests, runs no external commands and never writes to the video. Notes and filenames can contain private information. Review them before sharing.
-
-## 中文说明
-
-在 IINA 设置 → 插件中从 GitHub 安装 `VailElla/iina-marks`，或直接打开[安装包](https://github.com/VailElla/iina-marks/releases/latest/download/iina-marks.iinaplgz)。启用后重开视频。
-
-- 播放时按 **B** 打点，按 **I** 开始、**O** 结束一段。字母键无需按 Shift。
-- **J / K** 跳到上一条或下一条。**Control + M** 打开侧栏，点击时间跳转，点「备注」修改文字。
-- 点侧栏底部 **JSON** 或 **CSV**，在原片旁生成同名文件。重复导出自动编号。把原片与最新标记文件一起交给剪辑人员或处理工具。
-- 仅支持本地文件，按路径自动保存。改名或移动前请先导出。可在插件设置更改快捷键，重启 IINA 生效。
 
 ## Development
 
