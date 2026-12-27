@@ -1,33 +1,33 @@
 <p align="center">
-  <strong>English</strong> &nbsp;·&nbsp; <a href="./README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="./README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp; <a href="./README.ja.md">日本語</a> &nbsp;·&nbsp; <a href="./README.ko.md">한국어</a><br>
+  <a href="./README.en.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="./README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp; <a href="./README.ja.md">日本語</a> &nbsp;·&nbsp; <a href="./README.ko.md">한국어</a><br>
   <a href="./README.es.md">Español</a> &nbsp;·&nbsp; <a href="./README.fr.md">Français</a> &nbsp;·&nbsp; <a href="./README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="./README.ru.md">Русский</a> &nbsp;·&nbsp; <a href="./README.pt-BR.md">Português</a>
 </p>
 
 # IINA Marks
 
-Mark a moment with **B**, or press **I** and **O** to save a range while watching a local video in [IINA](https://iina.io/). Add notes later and hand off just that video's JSON or CSV to an editor or a script.
+在 [IINA](https://iina.io/) 播放本地视频时，按 **B** 打点，或按 **I** 和 **O** 标记片段的起止位置。之后可以补充备注，并将该视频的 JSON 或 CSV 文件交给剪辑人员或处理脚本。
 
-[Download the plugin](https://github.com/VailElla/iina-marks/releases/latest/download/iina-marks.iinaplgz)
+[下载插件](https://github.com/VailElla/iina-marks/releases/latest/download/iina-marks.iinaplgz)
 
-## Install
+## 安装
 
-In IINA Settings → Plugins, install from GitHub using `VailElla/iina-marks`. Alternatively open the downloaded `.iinaplgz` with IINA. Enable **IINA Marks** and reopen your video. Tested with IINA 1.5.2 on Apple silicon. No additional tools are required.
+在 IINA 设置 → 插件中，使用 `VailElla/iina-marks` 从 GitHub 安装。或者，使用 IINA 打开下载的 `.iinaplgz` 文件。启用 **IINA Marks**，然后重新打开您的视频。已在 Apple 芯片上的 IINA 1.5.2 版本上测试。无需其他工具。
 
-| Key | Action |
+| 键 | 操作 |
 | --- | --- |
-| B | Save a point immediately |
-| I | Start a range |
-| O | End the range at a later position |
-| J / K | Go to the previous or next mark, wrapping at either end |
-| Control + M | Open the Marks sidebar |
+| B | 立即打点 |
+| I | 开始一个范围 |
+| O | 在稍后的位置结束该范围 |
+| J / K | 前往上一个或下一个标记点，在两端循环 |
+| Control + M | 打开标记侧边栏 |
 
-Press letter keys without Shift. All actions are available in the Plugin menu. To avoid conflicts with another plugin, change the mpv key names in the plugin preferences or enter `none`, then restart IINA.
+无需使用 Shift 键按字母键。所有操作均可在插件菜单中进行。为避免与其他插件冲突，请在插件偏好设置中更改 mpv 键名，或输入 `none`，然后重启 IINA。
 
-## Review and export
+## 查看与导出
 
-Click a time in the sidebar to jump to it. **Note** replaces the note on that row. Use **×** to remove a mark after confirmation. Points can be added inside a range. Finish or cancel an open range before exporting.
+在侧边栏中点击时间即可跳转至该时间。**备注**会替换该行上的备注。确认后使用**×**移除标记。可以在范围内添加单点标记。导出前完成或取消已打开的范围。
 
-Click **JSON** or **CSV** at the bottom of the sidebar. For `Interview.mp4`, the plugin creates `Interview.json` or `Interview.csv` beside the source. Existing filenames get a numeric suffix. The directory must be writable. Each export includes the filename and only that video's marks in chronological order. Use JSON to preserve note text exactly. CSV adds an apostrophe before formula-like text for spreadsheet readers.
+在侧边栏底部点击 **JSON** 或 **CSV**。对于 `Interview.mp4`，插件会在源文件旁创建 `Interview.json` 或 `Interview.csv`。现有文件名会添加数字后缀。目录必须可写。每次导出都会包含文件名，且仅包含该视频的标记，并按时间顺序排列。使用 JSON 可精确保留注释文本。CSV 会在类似公式的文本前添加撇号，以便 电子表格软件识别。
 
 ```json
 {
@@ -41,14 +41,14 @@ Click **JSON** or **CSV** at the bottom of the sidebar. For `Interview.mp4`, the
 }
 ```
 
-## Storage and privacy
+## 存储与隐私
 
-Marks and unfinished ranges are saved automatically in the plugin's local data directory, keyed by absolute file path. Moving or renaming a video breaks the association. Export first. Replacing a video at the same path reuses its marks. Exports omit the parent path. They are handoff files and cannot be imported in this version.
+标记和未完成范围会自动保存在插件的本地数据目录中，以绝对文件路径为键。移动或重命名视频会破坏关联。请先导出。在同一路径替换视频会复用其标记。导出时会省略父路径。它们是交接文件，在此版本中无法导入。
 
-The plugin uses IINA's on-screen display and file access for local storage and exports. It makes no network requests, runs no external commands and never writes to the video. Notes and filenames can contain private information. Review them before sharing.
+该插件利用 IINA 的屏幕显示和文件访问功能进行本地存储和导出。它不会发起网络请求，不运行外部命令，也绝不会写入视频。笔记和文件名可能包含私人信息。分享前请仔细查看。
 
-## Development
+## 开发
 
-Run `node --test test.js` with Node.js 22 or later. Run `./package.sh` on macOS to build the release archive. The plugin itself uses plain JavaScript and HTML. For a playback check, use a disposable video, mark two points and a range in full screen, add a note, reopen, seek and compare both exports.
+使用 Node.js 22 或更高版本运行 `node --test test.js`。在 macOS 上运行 `./package.sh` 以构建发布归档。该插件本身使用纯 JavaScript 和 HTML。若要进行播放检查，请使用测试视频，在全屏模式下标记两个点和一段范围，添加备注，重新打开，跳转，并比较这两个导出结果。
 
-The J/K navigation convention was inspired by [Bookmarks Pro](https://github.com/aminozuur/iina-bookmarks-pro). This plugin was developed independently with OpenAI Codex. Licensed under the [MIT License](LICENSE).
+J/K导航约定灵感来源于 [Bookmarks Pro](https://github.com/aminozuur/iina-bookmarks-pro)。该插件是独立开发的，使用了 OpenAI Codex。采用 [MIT 许可证](LICENSE) 授权。
